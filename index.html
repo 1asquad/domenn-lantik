@@ -1,1319 +1,312 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DOMENN LANTIK — Laboratoire de solutions pour la souveraineté alimentaire de la Martinique</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        or: { DEFAULT: '#C5A059', light: '#DCC287', dark: '#A68545' },
-                        earth: { 50: '#faf6f1', 100: '#f0e8dc', 200: '#e0d0b8', 800: '#3D2B1F', 900: '#2A1F14' },
-                        foliage: { DEFAULT: '#4A6741', light: '#6B8F5E', dark: '#2D4028' },
-                    },
-                    fontFamily: {
-                        serif: ['Playfair Display', 'serif'],
-                        sans: ['Montserrat', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Montserrat', sans-serif; }
-        .font-serif { font-family: 'Playfair Display', serif; }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes slideInLeft {
-            from { opacity: 0; transform: translateX(-40px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes slideInRight {
-            from { opacity: 0; transform: translateX(40px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes scaleIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
-        }
-        @keyframes leafFloat {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(3deg); }
-        }
-        @keyframes breathe {
-            0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 0.6; transform: scale(1.05); }
-        }
-
-        .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
-        .animate-fadeIn { animation: fadeIn 1s ease-out forwards; }
-        .animate-leafFloat { animation: leafFloat 6s ease-in-out infinite; }
-        .animate-breathe { animation: breathe 8s ease-in-out infinite; }
-
-        .delay-100 { animation-delay: 0.1s; }
-        .delay-200 { animation-delay: 0.2s; }
-        .delay-300 { animation-delay: 0.3s; }
-        .delay-400 { animation-delay: 0.4s; }
-        .delay-500 { animation-delay: 0.5s; }
-        .delay-600 { animation-delay: 0.6s; }
-        .delay-700 { animation-delay: 0.7s; }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal-left {
-            opacity: 0;
-            transform: translateX(-40px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-        .reveal-left.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        .reveal-right {
-            opacity: 0;
-            transform: translateX(40px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-        .reveal-right.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #2A1F14; }
-        ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #DCC287; }
-
-        .gold-line {
-            width: 60px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #C5A059, transparent);
-        }
-        .gold-line-long {
-            width: 120px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #C5A059, transparent);
-        }
-
-        .img-hover-zoom { overflow: hidden; }
-        .img-hover-zoom img {
-            transition: transform 0.7s ease, filter 0.7s ease;
-        }
-        .img-hover-zoom:hover img {
-            transform: scale(1.05);
-        }
-
-        .card-hover {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-        }
-
-        .nav-link { position: relative; }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: #C5A059;
-            transition: width 0.3s ease;
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        .hero-overlay {
-            background: linear-gradient(
-                135deg,
-                rgba(42, 31, 20, 0.85) 0%,
-                rgba(42, 31, 20, 0.6) 40%,
-                rgba(61, 43, 31, 0.4) 70%,
-                rgba(42, 31, 20, 0.7) 100%
-            );
-        }
-
-        .quote-mark {
-            font-family: 'Playfair Display', serif;
-            font-size: 6rem;
-            line-height: 1;
-            color: #C5A059;
-            opacity: 0.3;
-        }
-
-        .timeline-dot {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            border: 2px solid #C5A059;
-            background: #2A1F14;
-            position: relative;
-            z-index: 2;
-        }
-        .timeline-dot.active {
-            background: #C5A059;
-        }
-
-        .mobile-menu {
-            transform: translateX(100%);
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .mobile-menu.open {
-            transform: translateX(0);
-        }
-
-        .section-divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(197,160,89,0.3), transparent);
-        }
-
-        .toast {
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.4s ease;
-        }
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        /* ===== PARTNERS MARQUEE ===== */
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        @keyframes marquee-reverse {
-            0% { transform: translateX(-50%); }
-            100% { transform: translateX(0); }
-        }
-
-        .marquee-track {
-            display: flex;
-            width: max-content;
-            animation: marquee 40s linear infinite;
-        }
-        .marquee-track-reverse {
-            display: flex;
-            width: max-content;
-            animation: marquee-reverse 45s linear infinite;
-        }
-
-        .marquee-track:hover,
-        .marquee-track-reverse:hover {
-            animation-play-state: paused;
-        }
-
-        .partner-card {
-            flex-shrink: 0;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .partner-card:hover {
-            transform: scale(1.05) translateY(-4px);
-        }
-        .partner-card:hover .partner-logo {
-            filter: grayscale(0%) brightness(1) drop-shadow(0 4px 12px rgba(197,160,89,0.25));
-        }
-        .partner-card:hover .partner-name {
-            color: #C5A059;
-        }
-        .partner-card:hover .partner-border {
-            border-color: rgba(197,160,89,0.4);
-            background: rgba(197,160,89,0.05);
-        }
-
-        .partner-logo {
-            filter: grayscale(100%) brightness(0.85);
-            transition: filter 0.5s ease;
-        }
-
-        .partner-name {
-            transition: color 0.3s ease;
-        }
-
-        .partner-border {
-            border: 1px solid rgba(197,160,89,0.1);
-            transition: all 0.4s ease;
-        }
-
-        /* Fade edges of marquee */
-        .marquee-container {
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-            mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DOMENN LANTIK · Laboratoire de solutions pour la souveraineté alimentaire et le bien-être en Martinique. Un domaine autosuffisant, écologique et thérapeutique au Vauclin.">
+  <title>DOMENN LANTIK · Souveraineté alimentaire & Bien-être en Martinique</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='28'%3E🌿%3C/text%3E%3C/svg%3E">
 </head>
-<body class="bg-white text-earth-900 overflow-x-hidden">
+<body>
+  <a href="#main" class="skip-link">Passer au contenu</a>
 
-    <!-- ==================== NAVIGATION ==================== -->
-    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-            <div class="flex items-center justify-between h-20 md:h-24">
-                <a href="#hero" class="flex items-center gap-3 group">
-                    <img src="logo.png" alt="Domenn Lantik Logo" class="w-11 h-11 md:w-13 md:h-13 rounded-full object-contain group-hover:scale-110 transition-transform duration-300" style="filter: brightness(1.1) drop-shadow(0 0 6px rgba(197,160,89,0.3));">
-                    <div class="hidden sm:block">
-                        <span class="font-serif text-lg md:text-xl font-medium tracking-tight text-white">DOMENN</span>
-                        <span class="font-serif text-lg md:text-xl font-medium tracking-tight text-or ml-1">LANTIK</span>
-                    </div>
-                </a>
-
-                <div class="hidden lg:flex items-center gap-8">
-                    <a href="#vision" class="nav-link text-white/80 hover:text-or text-sm font-medium tracking-wide transition-colors duration-300">Vision</a>
-                    <a href="#site" class="nav-link text-white/80 hover:text-or text-sm font-medium tracking-wide transition-colors duration-300">Le Domaine</a>
-                    <a href="#offres" class="nav-link text-white/80 hover:text-or text-sm font-medium tracking-wide transition-colors duration-300">Offres</a>
-                    <a href="#sante" class="nav-link text-white/80 hover:text-or text-sm font-medium tracking-wide transition-colors duration-300">Santé & Bien-être</a>
-                    <a href="#souverainete" class="nav-link text-white/80 hover:text-or text-sm font-medium tracking-wide transition-colors duration-300">Souveraineté</a>
-                    <a href="#partenaires" class="nav-link text-white/80 hover:text-or text-sm font-medium tracking-wide transition-colors duration-300">Partenaires</a>
-                    <a href="#projet" class="nav-link text-white/80 hover:text-or text-sm font-medium tracking-wide transition-colors duration-300">Le Projet</a>
-                    <a href="#contact" class="bg-or text-white px-6 py-2.5 text-sm font-medium tracking-wide hover:bg-or-light transition-colors duration-300 rounded-sm">Contact</a>
-                </div>
-
-                <button id="menuBtn" class="lg:hidden text-white p-2" aria-label="Menu">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
-                </button>
-            </div>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link">
+        <img src="images/logo.png" alt="Domenn Lantik" class="logo-img">
+        <div class="logo-text">
+          <span class="brand">DOMENN</span>
+          <span class="brand-accent">LANTIK</span>
         </div>
-    </nav>
-
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-earth-900/98 backdrop-blur-lg">
-        <div class="flex flex-col h-full">
-            <div class="flex items-center justify-between px-6 h-20">
-                <div class="flex items-center gap-3">
-                    <img src="logo.png" alt="Logo" class="w-10 h-10 rounded-full object-contain">
-                    <span class="font-serif text-xl font-medium text-or">DOMENN LANTIK</span>
-                </div>
-                <button id="closeMenu" class="text-white p-2">
-                    <i data-lucide="x" class="w-6 h-6"></i>
-                </button>
-            </div>
-            <div class="flex flex-col items-center justify-center flex-1 gap-8">
-                <a href="#vision" class="mobile-nav-link text-white text-2xl font-serif hover:text-or transition-colors">Vision</a>
-                <a href="#site" class="mobile-nav-link text-white text-2xl font-serif hover:text-or transition-colors">Le Domaine</a>
-                <a href="#offres" class="mobile-nav-link text-white text-2xl font-serif hover:text-or transition-colors">Offres</a>
-                <a href="#sante" class="mobile-nav-link text-white text-2xl font-serif hover:text-or transition-colors">Santé & Bien-être</a>
-                <a href="#souverainete" class="mobile-nav-link text-white text-2xl font-serif hover:text-or transition-colors">Souveraineté</a>
-                <a href="#partenaires" class="mobile-nav-link text-white text-2xl font-serif hover:text-or transition-colors">Partenaires</a>
-                <a href="#projet" class="mobile-nav-link text-white text-2xl font-serif hover:text-or transition-colors">Le Projet</a>
-                <div class="gold-line-long mt-4"></div>
-                <a href="#contact" class="bg-or text-white px-8 py-3 text-lg font-medium tracking-wide hover:bg-or-light transition-colors mt-4">Nous Contacter</a>
-            </div>
-        </div>
+      </a>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Accueil</a></li>
+          <li><a href="domaine.html" class="nav-link">Le Domaine</a></li>
+          <li><a href="offres.html" class="nav-link">Nos Offres</a></li>
+          <li><a href="vision.html" class="nav-link">Notre Vision</a></li>
+          <li><a href="contact.html" class="nav-link nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
+  </header>
 
-    <!-- ==================== HERO ==================== -->
-    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div class="absolute inset-0">
-            <img src="hero.png" alt="Domaine tropical Martinique" class="w-full h-full object-cover">
-            <div class="hero-overlay absolute inset-0"></div>
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link">Accueil</a>
+    <a href="domaine.html" class="nav-link">Le Domaine</a>
+    <a href="offres.html" class="nav-link">Nos Offres</a>
+    <a href="vision.html" class="nav-link">Notre Vision</a>
+    <div class="gold-line-long"></div>
+    <a href="contact.html" class="btn btn-primary">Nous Contacter</a>
+    <div class="footer-social" style="justify-content:center;margin-top:1.5rem;">
+      <a href="https://www.facebook.com/domennlantik" target="_blank" rel="noopener" class="social-link" aria-label="Facebook"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+      <a href="https://www.instagram.com/domenn_lantik" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+    </div>  </div>
+
+    <main id="main">
+    <!-- ═══════════ HERO · Territoire ═══════════ -->
+    <!-- ═══════════ HERO — Full-bleed carousel ═══════════ -->
+    <!-- ═══════════ HERO — Full-Screen Slider ═══════════ -->
+    <section class="domaine-slider">
+      <div class="ds-track">
+        <div class="ds-slide active">
+          <div class="ds-bg" style="background-image:url('images/hero1.jpg');"></div>
+          <div class="ds-overlay"></div>
+          <div class="ds-content">
+            <p class="ds-tag">Le Vauclin · Martinique</p>
+            <h2 class="ds-title">Domenn<br>Lantik</h2>
+            <p class="ds-desc">Laboratoire de solutions pour la souveraineté alimentaire et le bien-être en Martinique. Produire et manger sain, un engagement citoyen.</p>
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+              <a href="domaine.html" class="ds-btn">
+                <span class="ds-btn-circle">
+                  <svg viewBox="0 0 50 50" class="ds-btn-ring"><circle cx="25" cy="25" r="23" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                  <svg viewBox="0 0 12 10" fill="currentColor" class="ds-btn-arrow"><path d="M0 5.66V4.3l8.42.02-3.36-3.36.93-.96L11 4.97l-5 4.99-.93-.96 3.36-3.36L0 5.66z"/></svg>
+                </span>
+                <span class="ds-btn-label">Explorer le domaine</span>
+              </a>
+              <a href="contact.html" class="ds-btn ds-btn-outline">
+                <span class="ds-btn-label" style="padding-bottom:0;">Nous rejoindre</span>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div class="absolute top-20 right-10 text-or/10 animate-leafFloat" style="animation-delay: 0s;">
-            <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
-        </div>
-        <div class="absolute bottom-32 left-10 text-or/10 animate-leafFloat" style="animation-delay: 3s;">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
-        </div>
-
-        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
-            <div class="animate-fadeInUp" style="opacity:0; animation-fill-mode:forwards;">
-                <p class="text-or text-sm md:text-base font-medium tracking-[0.3em] uppercase mb-6">Le Vauclin · Martinique</p>
-            </div>
-            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-medium text-white leading-[1.1] tracking-tight animate-fadeInUp delay-200" style="opacity:0; animation-fill-mode:forwards;">
-                Domenn<br>
-                <span class="text-or">Lantik</span>
-            </h1>
-            <div class="gold-line-long mx-auto my-8 animate-fadeIn delay-400" style="opacity:0; animation-fill-mode:forwards;"></div>
-            <p class="text-white/80 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto animate-fadeInUp delay-400" style="opacity:0; animation-fill-mode:forwards;">
-                Laboratoire de solutions pour la souveraineté alimentaire et le bien-être en Martinique
-            </p>
-            <div class="mt-6 animate-fadeInUp delay-500" style="opacity:0; animation-fill-mode:forwards;">
-                <p class="text-or/70 text-xs md:text-sm font-medium tracking-[0.25em] uppercase">Produire et Manger Sain · Un Engagement Citoyen</p>
-            </div>
-            <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 animate-fadeInUp delay-600" style="opacity:0; animation-fill-mode:forwards;">
-                <a href="#vision" class="bg-or text-white px-8 py-4 text-sm font-medium tracking-widest uppercase hover:bg-or-light transition-all duration-300 w-full sm:w-auto text-center">
-                    Découvrir
-                </a>
-                <a href="#contact" class="border border-white/30 text-white px-8 py-4 text-sm font-medium tracking-widest uppercase hover:border-or hover:text-or transition-all duration-300 w-full sm:w-auto text-center">
-                    Nous Rejoindre
-                </a>
-            </div>
+        <div class="ds-slide">
+          <div class="ds-bg" style="background-image:url('images/hero2.jpg');"></div>
+          <div class="ds-overlay"></div>
+          <div class="ds-content">
+            <p class="ds-tag">Notre Philosophie</p>
+            <h2 class="ds-title">La Terre<br>Nourricière</h2>
+            <p class="ds-desc">4 hectares de nature préservée où se côtoient zones cultivées, espaces de méditation et sous-bois de zamanas centenaires.</p>
+            <a href="vision.html" class="ds-btn">
+              <span class="ds-btn-circle">
+                <svg viewBox="0 0 50 50" class="ds-btn-ring"><circle cx="25" cy="25" r="23" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                <svg viewBox="0 0 12 10" fill="currentColor" class="ds-btn-arrow"><path d="M0 5.66V4.3l8.42.02-3.36-3.36.93-.96L11 4.97l-5 4.99-.93-.96 3.36-3.36L0 5.66z"/></svg>
+              </span>
+              <span class="ds-btn-label">Notre vision</span>
+            </a>
+          </div>
         </div>
 
-        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-fadeIn delay-700" style="opacity:0; animation-fill-mode:forwards;">
-            <div class="flex flex-col items-center gap-2">
-                <span class="text-white/40 text-xs tracking-widest uppercase">Défiler</span>
-                <div class="w-px h-12 bg-gradient-to-b from-or to-transparent"></div>
-            </div>
+        <div class="ds-slide">
+          <div class="ds-bg" style="background-image:url('images/hero3.jpg');"></div>
+          <div class="ds-overlay" style="background:radial-gradient(ellipse at center right, transparent 10%, rgba(0,0,0,0.9) 100%);"></div>
+          <div class="ds-content" style="bottom:22%;">
+            <p class="ds-tag">Souveraineté Alimentaire</p>
+            <h2 class="ds-title" style="font-size:clamp(2.8rem,6vw,5.5rem);">Produire<br>et Manger Sain</h2>
+            <p class="ds-desc" style="font-size:0.95rem;">Un engagement citoyen pour une Martinique autonome, résiliente et fière de ses racines agricoles.</p>
+            <a href="offres.html" class="ds-btn">
+              <span class="ds-btn-circle">
+                <svg viewBox="0 0 50 50" class="ds-btn-ring"><circle cx="25" cy="25" r="23" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                <svg viewBox="0 0 12 10" fill="currentColor" class="ds-btn-arrow"><path d="M0 5.66V4.3l8.42.02-3.36-3.36.93-.96L11 4.97l-5 4.99-.93-.96 3.36-3.36L0 5.66z"/></svg>
+              </span>
+              <span class="ds-btn-label">Nos offres</span>
+            </a>
+          </div>
         </div>
+      </div>
+
+      <div class="ds-pagination">
+        <span class="ds-page-num" id="dsCurrent">01</span>
+        <div class="ds-progress"><div class="ds-progress-fill" id="dsProgress"></div></div>
+        <span class="ds-page-num">03</span>
+      </div>
     </section>
 
-    <!-- ==================== VISION / CONCEPT ==================== -->
-    <section id="vision" class="py-24 md:py-32 bg-white">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-            <div class="text-center mb-20 reveal">
-                <p class="text-or text-xs font-medium tracking-[0.3em] uppercase mb-4">Notre Concept</p>
-                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-earth-900 mb-6">Un Domaine,<br><span class="text-or">Une Vision</span></h2>
-                <div class="gold-line mx-auto"></div>
-            </div>
-
-            <div class="max-w-4xl mx-auto text-center mb-20 reveal">
-                <p class="text-gray-600 text-lg md:text-xl font-light leading-relaxed">
-                    Développer un modèle <strong class="text-earth-900 font-medium">autosuffisant</strong> avec un fort engagement <strong class="text-earth-900 font-medium">écologique et thérapeutique</strong>. Préserver la biodiversité, la « magie » et l'histoire du site ; préparer la transmission aux générations futures et rendre hommage aux générations passées.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-                <div class="reveal card-hover bg-earth-50 p-8 md:p-10 text-center group">
-                    <div class="w-16 h-16 mx-auto mb-6 rounded-full border-2 border-or/30 flex items-center justify-center group-hover:border-or group-hover:bg-or/10 transition-all duration-500">
-                        <i data-lucide="sprout" class="w-7 h-7 text-or"></i>
-                    </div>
-                    <h3 class="font-serif text-xl md:text-2xl font-medium mb-4 text-earth-900">Autosuffisance</h3>
-                    <p class="text-gray-600 font-light leading-relaxed">
-                        Un modèle agricole autonome, résilient et engagé écologiquement, pensé pour une Martinique souveraine et durable.
-                    </p>
-                </div>
-
-                <div class="reveal card-hover bg-earth-50 p-8 md:p-10 text-center group" style="transition-delay: 0.15s;">
-                    <div class="w-16 h-16 mx-auto mb-6 rounded-full border-2 border-or/30 flex items-center justify-center group-hover:border-or group-hover:bg-or/10 transition-all duration-500">
-                        <i data-lucide="heart-handshake" class="w-7 h-7 text-or"></i>
-                    </div>
-                    <h3 class="font-serif text-xl md:text-2xl font-medium mb-4 text-earth-900">Thérapeutique</h3>
-                    <p class="text-gray-600 font-light leading-relaxed">
-                        Des espaces de méditation, ressourcement et naturothérapie pour les personnes en transition, accompagnées par des professionnels.
-                    </p>
-                </div>
-
-                <div class="reveal card-hover bg-earth-50 p-8 md:p-10 text-center group" style="transition-delay: 0.3s;">
-                    <div class="w-16 h-16 mx-auto mb-6 rounded-full border-2 border-or/30 flex items-center justify-center group-hover:border-or group-hover:bg-or/10 transition-all duration-500">
-                        <i data-lucide="landmark" class="w-7 h-7 text-or"></i>
-                    </div>
-                    <h3 class="font-serif text-xl md:text-2xl font-medium mb-4 text-earth-900">Transmission</h3>
-                    <p class="text-gray-600 font-light leading-relaxed">
-                        Préserver l'histoire et la magie du site, transmettre aux générations futures et honorer celles qui nous ont précédés.
-                    </p>
-                </div>
-            </div>
+    <!-- ═══════════ LE DOMAINE · d'abord le lieu ═══════════ -->
+    <section class="section section-grain" style="background:var(--earth-900);color:#fff;">
+      <div class="container">
+        <div class="section-header-offset reveal">
+          <span class="section-eyebrow">Le Vauclin · Martinique</span>
+          <h2 style="color:#fff;">Un Site<br><span style="color:var(--or);">Remarquable</span></h2>
+          <div class="gold-line"></div>
         </div>
+
+        <p class="reveal text-bleed" style="color:var(--text-on-dark-muted);">
+          Au cœur de la Martinique, un domaine où la nature dicte sa loi : source vive, chapelle séculaire, ruines familiales et sous-bois de zamanas centenaires.
+        </p>
+
+        <div class="reveal" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;">
+          <div class="img-card">
+            <img src="images/riv.png" alt="La Source du domaine" loading="lazy">
+            <div class="img-card-overlay"></div>
+            <div class="img-card-body">
+              <h4>La Source</h4>
+              <p>Eau vive au cœur du domaine</p>
+            </div>
+          </div>
+          <div class="img-card delay-1">
+            <img src="images/chapelle.png" alt="La Chapelle" loading="lazy">
+            <div class="img-card-overlay"></div>
+            <div class="img-card-body">
+              <h4>La Chapelle</h4>
+              <p>Recueillement et connexion</p>
+            </div>
+          </div>
+          <div class="img-card delay-2">
+            <img src="images/ruine.png" alt="Ruines de la maison familiale" loading="lazy">
+            <div class="img-card-overlay"></div>
+            <div class="img-card-body">
+              <h4>Ruines Familiales</h4>
+              <p>Mémoire des générations passées</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal" style="text-align:center;margin-top:3rem;">
+          <div style="margin-top:1.5rem;">
+            <a href="domaine.html" class="btn btn-outline btn-lg">Découvrir le domaine</a>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== LE DOMAINE / SITE ==================== -->
-    <section id="site" class="py-24 md:py-32 bg-earth-900 text-white overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-            <div class="text-center mb-20 reveal">
-                <p class="text-or text-xs font-medium tracking-[0.3em] uppercase mb-4">Le Domaine</p>
-                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-white mb-6">Un Site<br><span class="text-or">Remarquable</span></h2>
-                <div class="gold-line mx-auto"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-16">
-                <div class="reveal img-hover-zoom rounded-sm overflow-hidden relative group card-hover">
-                    <img src="riv.png" alt="Source" class="w-full h-72 object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-earth-900/80 via-transparent to-transparent"></div>
-                    <div class="absolute bottom-0 left-0 right-0 p-6">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i data-lucide="droplets" class="w-4 h-4 text-or"></i>
-                            <h4 class="font-serif text-lg font-medium text-white">La Source</h4>
-                        </div>
-                        <p class="text-white/60 text-sm font-light">Eau vive au cœur du domaine, source de vie et de régénération</p>
-                    </div>
-                </div>
-
-                <div class="reveal img-hover-zoom rounded-sm overflow-hidden relative group card-hover" style="transition-delay: 0.1s;">
-                    <img src="chapelle.jpg" alt="Chapelle" class="w-full h-72 object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-earth-900/80 via-transparent to-transparent"></div>
-                    <div class="absolute bottom-0 left-0 right-0 p-6">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i data-lucide="church" class="w-4 h-4 text-or"></i>
-                            <h4 class="font-serif text-lg font-medium text-white">La Chapelle</h4>
-                        </div>
-                        <p class="text-white/60 text-sm font-light">Lieu de recueillement et de connexion spirituelle au cœur de la nature</p>
-                    </div>
-                </div>
-
-                <div class="reveal img-hover-zoom rounded-sm overflow-hidden relative group card-hover" style="transition-delay: 0.2s;">
-                    <img src="ruine.png" alt="Ruines maison familiale" class="w-full h-72 object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-earth-900/80 via-transparent to-transparent"></div>
-                    <div class="absolute bottom-0 left-0 right-0 p-6">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i data-lucide="home" class="w-4 h-4 text-or"></i>
-                            <h4 class="font-serif text-lg font-medium text-white">Ruines de la Maison Familiale</h4>
-                        </div>
-                        <p class="text-white/60 text-sm font-light">Mémoire vivante des générations passées, ancre historique du domaine</p>
-                    </div>
-                </div>
-
-                <div class="reveal img-hover-zoom rounded-sm overflow-hidden relative group card-hover" style="transition-delay: 0.3s;">
-                    <img src="sousbois.png" alt="Sous-bois" class="w-full h-72 object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-earth-900/80 via-transparent to-transparent"></div>
-                    <div class="absolute bottom-0 left-0 right-0 p-6">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i data-lucide="trees" class="w-4 h-4 text-or"></i>
-                            <h4 class="font-serif text-lg font-medium text-white">Le Sous-Bois</h4>
-                        </div>
-                        <p class="text-white/60 text-sm font-light">Écrin de verdure et de biodiversité, parcours d'immersion nature</p>
-                    </div>
-                </div>
-
-                <div class="reveal img-hover-zoom rounded-sm overflow-hidden relative group card-hover" style="transition-delay: 0.4s;">
-                    <img src="zanama.png" alt="Zamanas" class="w-full h-72 object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-earth-900/80 via-transparent to-transparent"></div>
-                    <div class="absolute bottom-0 left-0 right-0 p-6">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i data-lucide="tree-deciduous" class="w-4 h-4 text-or"></i>
-                            <h4 class="font-serif text-lg font-medium text-white">Le Zamana</h4>
-                        </div>
-                        <p class="text-white/60 text-sm font-light">Arbre emblématique de la Caraïbe, témoin du temps et du climat</p>
-                    </div>
-                </div>
-
-                <div class="reveal img-hover-zoom rounded-sm overflow-hidden relative group card-hover" style="transition-delay: 0.5s;">
-                    <img src="pepi.png" alt="Pépinière" class="w-full h-72 object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-earth-900/80 via-transparent to-transparent"></div>
-                    <div class="absolute bottom-0 left-0 right-0 p-6">
-                        <div class="flex items-center gap-2 mb-2">
-                            <i data-lucide="flower-2" class="w-4 h-4 text-or"></i>
-                            <h4 class="font-serif text-lg font-medium text-white">La Pépinière</h4>
-                        </div>
-                        <p class="text-white/60 text-sm font-light">Berceau de la biodiversité locale, au service de la souveraineté alimentaire</p>
-                    </div>
-                </div>
-            </div>
+    <!-- ═══════════ TÉMOIGNAGES · pill selector ═══════════ -->
+    <section class="section" style="background:var(--earth-50);text-align:center;">
+      <div class="container" style="display:flex;flex-direction:column;align-items:center;gap:2.5rem;padding:4rem 2rem;">
+        <div class="testimonial-quote-wrapper reveal" style="position:relative;padding:0 2rem;max-width:32rem;">
+          <span style="position:absolute;font-family:var(--font-serif);font-size:7rem;color:rgba(10,10,10,0.05);pointer-events:none;user-select:none;line-height:1;left:-0.5rem;top:-2.5rem;">&ldquo;</span>
+          <p id="testimonialQuote" style="font-family:var(--font-serif);font-size:1.875rem;font-weight:300;line-height:1.625;color:var(--earth-900);transition:opacity 0.4s ease,filter 0.4s ease,transform 0.4s ease;">Revenez à la terre, c'est là qu'il y a à boire et à manger.</p>
+          <span style="position:absolute;font-family:var(--font-serif);font-size:7rem;color:rgba(10,10,10,0.05);pointer-events:none;user-select:none;line-height:1;right:-0.5rem;bottom:-3rem;">&rdquo;</span>
         </div>
+
+        <p id="testimonialRole" style="font-family:var(--font-sans);font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.2em;transition:opacity 0.5s ease,transform 0.5s ease;">Fondatrice de Domenn Lantik & An Lot Jaden Pou Limanité</p>
+
+        <div class="reveal" style="display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:0.5rem;">
+          <button class="tpill active" onclick="testimonialSelect(0)" aria-label="Monette Marie-Louise">
+            <img class="tpill-avatar" src="https://z-cdn-media.chatglm.cn/files/90a0b09f-88b2-4cb5-be96-40a9114b77d1.png?auth_key=1883213170-5fba9e4c51354902beead0a3f3b20b05-0-f4f722bfb2ea44550ba84ef2fbbe7686" alt="Monette">
+            <div class="tpill-name"><div class="tpill-name-inner"><span class="tpill-name-text">Monette Marie-Louise</span></div></div>
+          </button>
+          <button class="tpill" onclick="testimonialSelect(1)" aria-label="Kora Bernabé">
+            <img class="tpill-avatar" src="https://z-cdn-media.chatglm.cn/files/fa3c9678-482c-49cc-8b90-8bf682bb3e12.png?auth_key=1883213170-61cb21495d7e4543a49a8f2629da69b6-0-8530e6d422a5d809b6c2ad5c4a7e81fc" alt="Kora">
+            <div class="tpill-name"><div class="tpill-name-inner"><span class="tpill-name-text">Kora Bernabé</span></div></div>
+          </button>
+          <button class="tpill" onclick="testimonialSelect(2)" aria-label="Maguy Bellony">
+            <img class="tpill-avatar" src="https://z-cdn-media.chatglm.cn/files/907dbf04-9550-4232-8d00-50acd7062bd5.png?auth_key=1883213170-df108c294eb041ad92d3345b8af2e44f-0-7b77bedfe49feb6baa0ff4755c895423" alt="Maguy">
+            <div class="tpill-name"><div class="tpill-name-inner"><span class="tpill-name-text">Maguy Bellony</span></div></div>
+          </button>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== QUOTE BREAK ==================== -->
-    <section class="relative py-24 md:py-32 overflow-hidden">
-        <div class="absolute inset-0">
-            <img src="https://picsum.photos/seed/martinique-aerial-green/1920/600.jpg" alt="Martinique vue du ciel" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-earth-900/80"></div>
+    <!-- ═══════════ VISION / CONCEPT · maintenant qu'on a vu le lieu ═══════════ -->
+    <section class="section section-grain" style="position:relative;background:var(--earth-900);color:#fff;">
+      <div class="container">
+        <div class="section-header-offset reveal">
+          <span class="section-eyebrow">Le Vauclin · Martinique</span>
+          <h2 style="color:#fff;">Un Modèle<br><span style="color:var(--or);">Autosuffisant</span></h2>
+          <div class="gold-line"></div>
         </div>
-        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center reveal">
-            <span class="quote-mark font-serif">"</span>
-            <blockquote class="font-serif text-2xl md:text-4xl text-white font-light leading-snug italic -mt-8">
-                Cultiver l'avenir, c'est d'abord honorer la terre et ceux qui l'ont travaillée avant nous.
-            </blockquote>
-            <div class="gold-line mx-auto mt-8 mb-4"></div>
-            <p class="text-or text-sm tracking-widest uppercase">Joëlle Marie-Louise · Porteuse du projet</p>
+
+        <p class="reveal text-bleed" style="color:var(--text-on-dark-muted);">
+          Développer un système autonome, résilient et engagé écologiquement. Un laboratoire vivant pour la souveraineté alimentaire de la Martinique.
+        </p>
+
+        <div class="reveal grid-asymmetric-3">
+          <div class="card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Autosuffisance</h3>
+            <p>Un modèle agricole autonome, résilient et engagé <span class="text-foliage">écologiquement</span>, pensé pour une Martinique souveraine et durable.</p>
+          </div>
+          <div class="card delay-1">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3>Thérapeutique</h3>
+            <p>Des espaces de méditation, ressourcement et naturothérapie pour les personnes en transition, accompagnées par des professionnels.</p>
+          </div>
+          <div class="card delay-2">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Transmission</h3>
+            <p>Préserver l'histoire et la magie du site, transmettre aux générations futures et honorer celles qui nous ont précédés.</p>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- ==================== OFFRES ==================== -->
-    <section id="offres" class="py-24 md:py-32 bg-white">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-            <div class="text-center mb-20 reveal">
-                <p class="text-or text-xs font-medium tracking-[0.3em] uppercase mb-4">Nos Offres</p>
-                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-earth-900 mb-6">Accueillir,<br><span class="text-or">Partager, Transmettre</span></h2>
-                <div class="gold-line mx-auto"></div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-16">
-                <div class="reveal-left flex gap-6 p-8 border border-gray-100 rounded-sm card-hover group">
-                    <div class="flex-shrink-0 w-14 h-14 rounded-full bg-or/10 flex items-center justify-center group-hover:bg-or/20 transition-colors duration-300">
-                        <i data-lucide="compass" class="w-6 h-6 text-or"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-serif text-xl font-medium text-earth-900 mb-3">Visites & Découverte</h3>
-                        <p class="text-gray-600 font-light leading-relaxed">Parcourez le domaine et découvrez son histoire, sa biodiversité riche et dense, la source, la chapelle, les ruines de la maison familiale et les sous-bois de zamanas.</p>
-                    </div>
-                </div>
-
-                <div class="reveal-right flex gap-6 p-8 border border-gray-100 rounded-sm card-hover group">
-                    <div class="flex-shrink-0 w-14 h-14 rounded-full bg-or/10 flex items-center justify-center group-hover:bg-or/20 transition-colors duration-300">
-                        <i data-lucide="utensils" class="w-6 h-6 text-or"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-serif text-xl font-medium text-earth-900 mb-3">Tables d'Hôtes</h3>
-                        <p class="text-gray-600 font-light leading-relaxed">Gastronomie locale et produits de la ferme, préparés avec amour et ancrage dans le terroir martiniquais. Une expérience culinaire qui raconte la terre et la mer.</p>
-                    </div>
-                </div>
-
-                <div class="reveal-left flex gap-6 p-8 border border-gray-100 rounded-sm card-hover group">
-                    <div class="flex-shrink-0 w-14 h-14 rounded-full bg-or/10 flex items-center justify-center group-hover:bg-or/20 transition-colors duration-300">
-                        <i data-lucide="party-popper" class="w-6 h-6 text-or"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-serif text-xl font-medium text-earth-900 mb-3">Événementiel en Pleine Nature</h3>
-                        <p class="text-gray-600 font-light leading-relaxed">Espaces événementiels uniques pour séminaires, retraites, coaching et événements professionnels dans un cadre naturel remarquable.</p>
-                    </div>
-                </div>
-
-                <div class="reveal-right flex gap-6 p-8 border border-gray-100 rounded-sm card-hover group">
-                    <div class="flex-shrink-0 w-14 h-14 rounded-full bg-or/10 flex items-center justify-center group-hover:bg-or/20 transition-colors duration-300">
-                        <i data-lucide="seedling" class="w-6 h-6 text-or"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-serif text-xl font-medium text-earth-900 mb-3">Pépinière & Produits de la Ferme</h3>
-                        <p class="text-gray-600 font-light leading-relaxed">Plants locaux, variétés anciennes et produits du domaine : la pépinière est un acte de souveraineté alimentaire, une réponse concrète au mal-développement agricole.</p>
-                    </div>
-                </div>
-
-                <div class="reveal-left flex gap-6 p-8 border border-gray-100 rounded-sm card-hover group">
-                    <div class="flex-shrink-0 w-14 h-14 rounded-full bg-or/10 flex items-center justify-center group-hover:bg-or/20 transition-colors duration-300">
-                        <i data-lucide="heart-pulse" class="w-6 h-6 text-or"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-serif text-xl font-medium text-earth-900 mb-3">Parcours Santé</h3>
-                        <p class="text-gray-600 font-light leading-relaxed">Circuits sport-santé-bien-être pour une connexion pleine avec la nature. Un parcours pensé pour le corps et l'esprit, alliant activité physique et réharmonisation.</p>
-                    </div>
-                </div>
-
-                <div class="reveal-right flex gap-6 p-8 border border-gray-100 rounded-sm card-hover group">
-                    <div class="flex-shrink-0 w-14 h-14 rounded-full bg-or/10 flex items-center justify-center group-hover:bg-or/20 transition-colors duration-300">
-                        <i data-lucide="book-open" class="w-6 h-6 text-or"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-serif text-xl font-medium text-earth-900 mb-3">Culture & Histoire</h3>
-                        <p class="text-gray-600 font-light leading-relaxed">Découverte de l'histoire du site, de la mémoire des lieux et des savoirs écologiques autochtones. Un hommage vivant aux générations passées.</p>
-                    </div>
-                </div>
-            </div>
+    <!-- ═══════════ SERVICES ═══════════ -->
+    <section class="section" style="background:var(--earth-50);">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Nos Offres</span>
+          <h2>Accueillir, Partager,<br><span style="color:var(--or);">Transmettre</span></h2>
+          <div class="gold-line"></div>
         </div>
+
+        <div class="reveal" style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;">
+          <div class="service-card">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div><h3>Visite contée en déambulation</h3><p>Un parcours éducatif, sportif, santé et bien-être au cœur du domaine. Découvrez son histoire, sa biodiversité, la source et les sous-bois.</p></div>
+          </div>
+          <div class="service-card delay-1">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg></div>
+            <div><h3>Tables d'Hôtes</h3><p>Plats mijotés dans des «&nbsp;coco nèg&nbsp;» et cuits à l'ancienne sur notre «&nbsp;fouyé difé&nbsp;» avec nos propres déchets de bois. Gastronomie locale et produits de la ferme, une expérience culinaire ancrée dans le terroir.</p></div>
+          </div>
+          <div class="service-card delay-2">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+            <div><h3>Événementiel Nature</h3><p>Séminaires, retraites et événements professionnels dans un cadre naturel préservé.</p></div>
+          </div>
+          <div class="service-card delay-3">
+            <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><h3>Santé & Bien-être</h3><p>Parcours sport-santé, méditation et naturothérapie pour le corps et l'esprit.</p></div>
+          </div>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- ==================== SANTÉ & BIEN-ÊTRE ==================== -->
-    <section id="sante" class="py-24 md:py-32 bg-earth-50">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-                <div class="reveal-left relative">
-                    <div class="img-hover-zoom rounded-sm overflow-hidden">
-                        <img src="dlantik.png" alt="Méditation en pleine nature" class="w-full h-[500px] md:h-[600px] object-cover">
-                    </div>
-                    <div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-or/40"></div>
-                    <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-or/40"></div>
-                </div>
-
-                <div class="reveal-right">
-                    <p class="text-or text-xs font-medium tracking-[0.3em] uppercase mb-4">Naturothérapie & Accompagnement</p>
-                    <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-earth-900 mb-8">
-                        Une Parenthèse<br><span class="text-or">Hors du Temps</span>
-                    </h2>
-                    <p class="text-gray-600 font-light leading-relaxed mb-6">
-                        Domenn Lantik propose des espaces de déambulation, de méditation, de réflexion et de ressourcement pour les personnes en transition et/ou victimes des aléas de la vie.
-                    </p>
-                    <p class="text-gray-600 font-light leading-relaxed mb-10">
-                        L'accompagnement est assuré par des <strong class="font-medium text-earth-900">professionnels de la santé et du bien-être</strong>, dans le respect des rythmes, besoins et attentes de chacun.
-                    </p>
-
-                    <div class="space-y-5">
-                        <div class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-full bg-or/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <i data-lucide="brain" class="w-4 h-4 text-or"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-medium text-earth-900 mb-1">Méditation & Réflexion</h4>
-                                <p class="text-gray-500 text-sm font-light">Espaces dédiés au calme intérieur et à la reconnexion avec soi</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-full bg-or/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <i data-lucide="hand-heart" class="w-4 h-4 text-or"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-medium text-earth-900 mb-1">Accompagnement Professionnel</h4>
-                                <p class="text-gray-500 text-sm font-light">Praticiens de santé et bien-être pour guider chaque étape</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-full bg-or/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <i data-lucide="leaf" class="w-4 h-4 text-or"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-medium text-earth-900 mb-1">Naturothérapie</h4>
-                                <p class="text-gray-500 text-sm font-light">Soins par la nature, reliance au vivant, phytothérapie locale</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-8 h-8 rounded-full bg-or/15 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                <i data-lucide="timer" class="w-4 h-4 text-or"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-medium text-earth-900 mb-1">Respect des Rythmes</h4>
-                                <p class="text-gray-500 text-sm font-light">Chacun évolue à son propre rythme, sans pression ni jugement</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo-link">
+            <img src="images/logo.png" alt="Domenn Lantik" class="logo-img">
+            <div class="logo-text"><span class="brand">DOMENN</span><span class="brand-accent">LANTIK</span></div>
+          </a>
+          <p>Laboratoire de solutions pour la souveraineté alimentaire et le bien-être en Martinique. Un modèle autosuffisant, écologique et thérapeutique au Vauclin.</p>
+          <p class="footer-tagline">Produire et Manger Sain · Un Engagement Citoyen</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/domennlantik" target="_blank" rel="noopener" class="social-link" aria-label="Facebook"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+            <a href="https://www.instagram.com/domenn_lantik" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+            <a href="https://twitter.com/domennlantik" target="_blank" rel="noopener" class="social-link" aria-label="X"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
         </div>
-    </section>
-
-    <!-- ==================== CIBLES / PUBLICS ==================== -->
-    <section class="py-24 md:py-32 bg-white">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-            <div class="text-center mb-20 reveal">
-                <p class="text-or text-xs font-medium tracking-[0.3em] uppercase mb-4">Nos Publics</p>
-                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-earth-900 mb-6">Pour Qui<br><span class="text-or">Nous Existons</span></h2>
-                <div class="gold-line mx-auto"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-                <div class="reveal text-center group">
-                    <div class="relative mb-8 img-hover-zoom rounded-sm overflow-hidden">
-                        <img src="transition.png" alt="Femmes en transition" class="w-full h-80 object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-earth-900/60 to-transparent"></div>
-                        <div class="absolute bottom-6 left-6 right-6">
-                            <span class="inline-block bg-or/90 text-white text-xs font-medium tracking-widest uppercase px-4 py-1.5 mb-3">Transition</span>
-                        </div>
-                    </div>
-                    <h3 class="font-serif text-xl md:text-2xl font-medium text-earth-900 mb-3">Femmes en Transition</h3>
-                    <p class="text-gray-600 font-light leading-relaxed">Femmes en transition professionnelle ou personnelle, créatrices d'entreprises, en quête de sens et de réharmonisation.</p>
-                </div>
-
-                <div class="reveal text-center group" style="transition-delay: 0.15s;">
-                    <div class="relative mb-8 img-hover-zoom rounded-sm overflow-hidden">
-                        <img src="touriste.png" alt="Touristes éco-responsables" class="w-full h-80 object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-earth-900/60 to-transparent"></div>
-                        <div class="absolute bottom-6 left-6 right-6">
-                            <span class="inline-block bg-or/90 text-white text-xs font-medium tracking-widest uppercase px-4 py-1.5 mb-3">Écotourisme</span>
-                        </div>
-                    </div>
-                    <h3 class="font-serif text-xl md:text-2xl font-medium text-earth-900 mb-3">Touristes & Visiteurs</h3>
-                    <p class="text-gray-600 font-light leading-relaxed">Touristes et visiteurs locaux à la recherche d'expériences écotouristiques authentiques et de bien-être en Martinique.</p>
-                </div>
-
-                <div class="reveal text-center group" style="transition-delay: 0.3s;">
-                    <div class="relative mb-8 img-hover-zoom rounded-sm overflow-hidden">
-                        <img src="even.png" alt="Entrepreneurs bien-être" class="w-full h-80 object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-earth-900/60 to-transparent"></div>
-                        <div class="absolute bottom-6 left-6 right-6">
-                            <span class="inline-block bg-or/90 text-white text-xs font-medium tracking-widest uppercase px-4 py-1.5 mb-3">Entrepreneuriat</span>
-                        </div>
-                    </div>
-                    <h3 class="font-serif text-xl md:text-2xl font-medium text-earth-900 mb-3">Entrepreneurs & Événementiels</h3>
-                    <p class="text-gray-600 font-light leading-relaxed">Créateurs d'événements professionnels, coaching, séminaires autour du bien-être et de la santé dans un cadre inspirant.</p>
-                </div>
-            </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="domaine.html">Le Domaine</a></li>
+            <li><a href="offres.html">Nos Offres</a></li>
+            <li><a href="vision.html">Notre Vision</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
         </div>
-    </section>
-
-    <!-- ==================== SOUVERAINETE ALIMENTAIRE ==================== -->
-    <section id="souverainete" class="py-24 md:py-32 bg-earth-900 text-white overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-            <div class="text-center mb-20 reveal">
-                <p class="text-or text-xs font-medium tracking-[0.3em] uppercase mb-4">Contexte & Enjeux</p>
-                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-white mb-6">Souveraineté<br><span class="text-or">Alimentaire</span></h2>
-                <div class="gold-line mx-auto"></div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 mb-20">
-                <div class="reveal-left">
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center">
-                            <i data-lucide="alert-triangle" class="w-5 h-5 text-red-400"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-medium text-red-300">Le Constat</h3>
-                    </div>
-                    <div class="bg-white/5 border border-white/10 rounded-sm p-8">
-                        <p class="text-white/70 font-light leading-relaxed mb-6">
-                            La Martinique souffre d'un <strong class="text-white font-medium">mal-développement agricole</strong> profond. Dépendance alimentaire, importations massives, contamination des sols au chlordécone, disparition des variétés locales, vieillissement des agriculteurs… L'île importe plus de 80% de sa consommation alimentaire.
-                        </p>
-                        <p class="text-white/70 font-light leading-relaxed">
-                            Ce modèle hérité de la colonisation grandes monocultures d'exportation au détriment de la polyculture vivrière a fragilisé la souveraineté alimentaire et la santé des populations.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="reveal-right">
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="w-10 h-10 rounded-full bg-or/20 flex items-center justify-center">
-                            <i data-lucide="sun" class="w-5 h-5 text-or"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-medium text-or">La Réponse Domenn Lantik</h3>
-                    </div>
-                    <div class="bg-or/5 border border-or/20 rounded-sm p-8">
-                        <p class="text-white/70 font-light leading-relaxed mb-6">
-                            Domenn Lantik se positionne comme un <strong class="text-or font-medium">laboratoire de solutions</strong> concrètes pour la souveraineté alimentaire : pépinière de variétés locales, modèles d'autosuffisance, circuits courts, régénération des sols, transmission des savoirs autochtones.
-                        </p>
-                        <p class="text-white/70 font-light leading-relaxed">
-                            En lien avec des initiatives comme <strong class="text-white font-medium">Jaden Poulimanité</strong> et les savoirs des femmes autochtones ultramarines, le projet incarne une agriculture résiliente, thérapeutique et culturellement ancrée.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 reveal">
-                <div class="text-center">
-                    <p class="font-serif text-4xl md:text-5xl text-or font-medium mb-2">80%</p>
-                    <p class="text-white/50 text-sm font-light">d'alimentation importée en Martinique</p>
-                </div>
-                <div class="text-center">
-                    <p class="font-serif text-4xl md:text-5xl text-or font-medium mb-2">1.7M€</p>
-                    <p class="text-white/50 text-sm font-light">Budget projet Domenn Lantik</p>
-                </div>
-                <div class="text-center">
-                    <p class="font-serif text-4xl md:text-5xl text-or font-medium mb-2">100%</p>
-                    <p class="text-white/50 text-sm font-light">Engagement écologique</p>
-                </div>
-                <div class="text-center">
-                    <p class="font-serif text-4xl md:text-5xl text-or font-medium mb-2">∞</p>
-                    <p class="text-white/50 text-sm font-light">Transmission aux générations futures</p>
-                </div>
-            </div>
+        <div class="footer-col">
+          <h4>Ressources</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/jadenpoulimanite" target="_blank" rel="noopener">Jaden Poulimanité</a></li>
+            <li><a href="https://www.instagram.com/domenn_lantik" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://camilleguigonnet.fr/2024/04/cultiver-lavenir-le-domenn-lantik-laboratoire-de-solutions-pour-la-souverainete-agricole-de-la-martinique/" target="_blank" rel="noopener">Article · Cultiver l'Avenir</a></li>
+          </ul>
         </div>
-    </section>
-
-    <!-- ==================== MATRIMOINE & PARTENAIRES ==================== -->
-    <section class="py-24 md:py-32 bg-white">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-                <div class="reveal-left relative order-2 lg:order-1">
-                    <div class="img-hover-zoom rounded-sm overflow-hidden">
-                        <img src="fem.png" alt="Savoirs écologiques autochtones" class="w-full h-[400px] md:h-[500px] object-cover">
-                    </div>
-                </div>
-
-                <div class="reveal-right order-1 lg:order-2">
-                    <div class="flex items-center gap-3 mb-6">
-                        <i data-lucide="feather" class="w-6 h-6 text-or"></i>
-                        <p class="text-or text-sm font-medium tracking-widest uppercase">Les Rencontres du Matrimoine Ultramarin</p>
-                    </div>
-
-                    <h3 class="font-serif text-2xl md:text-3xl font-medium text-earth-900 mb-6">
-                        Quand les femmes autochtones des Outre-mer partagent leurs savoirs écologiques
-                    </h3>
-
-                    <p class="text-gray-600 font-light leading-relaxed mb-6">
-                        Domenn Lantik s'inscrit dans la lignée des <strong class="font-medium text-earth-900">Rencontres du Matrimoine Ultramarin</strong>, où les femmes autochtones des territoires d'Outre-mer transmettent leurs savoirs écologiques ancestraux.
-                    </p>
-
-                    <p class="text-gray-600 font-light leading-relaxed mb-8">
-                        Ces savoirs phytothérapie, pratiques agricoles traditionnelles, connaissance des sols et des cycles naturels constituent un patrimoine vivant essentiel pour la résilience des territoires ultramarins.
-                    </p>
-
-                    <div class="flex flex-wrap gap-4">
-                        <a href="https://www.instagram.com/jadenpoulimanite" target="_blank" class="inline-flex items-center gap-2 bg-earth-50 px-5 py-3 rounded-sm border border-gray-100 hover:border-or hover:bg-or/5 transition-all duration-300 group">
-                            <i data-lucide="instagram" class="w-4 h-4 text-or"></i>
-                            <span class="text-sm font-medium text-earth-900 group-hover:text-or transition-colors">Jaden Poulimanité</span>
-                        </a>
-                        <a href="https://www.instagram.com/domenn_lantik" target="_blank" class="inline-flex items-center gap-2 bg-earth-50 px-5 py-3 rounded-sm border border-gray-100 hover:border-or hover:bg-or/5 transition-all duration-300 group">
-                            <i data-lucide="instagram" class="w-4 h-4 text-or"></i>
-                            <span class="text-sm font-medium text-earth-900 group-hover:text-or transition-colors">Domenn Lantik</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== PARTENAIRES ==================== -->
-    <section id="partenaires" class="py-24 md:py-32 bg-earth-900 text-white overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-            <div class="text-center mb-16 reveal">
-                <p class="text-or text-xs font-medium tracking-[0.3em] uppercase mb-4">Ils Nous Accompagnent</p>
-                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-white mb-6">Nos<br><span class="text-or">Partenaires</span></h2>
-                <div class="gold-line mx-auto mb-8"></div>
-                <p class="text-white/50 font-light leading-relaxed max-w-2xl mx-auto">
-                    Des acteurs engagés qui partagent notre vision d'une Martinique souveraine, résiliente et ancrée dans ses savoirs autochtones.
-                </p>
-            </div>
-
-            <div class="mb-8 reveal">
-                <div class="marquee-container overflow-hidden">
-                    <div class="marquee-track">
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part1.jpg" alt="ALJPL" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Anlot Jaden Pou Limanité</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part3.png" alt="AFD" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Agence Française de Développement</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part2.jpg" alt="En Terre Indigène" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">En Terre Indigène</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part5.png" alt="Fondation des Femmes" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Fondation des Femmes</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part4.jpg" alt="IASOTÉ" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">IASOTÉ · Patrimoine Rural</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part9.jpg" alt="Fondation Chanel" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Fondation Chanel</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part8.png" alt="Environmental Defense Fund" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Environmental Defense Fund</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part1.jpg" alt="ALJPL" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Anlot Jaden Pou Limanité</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part3.png" alt="AFD" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Agence Française de Développement</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part2.jpg" alt="En Terre Indigène" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">En Terre Indigène</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part5.png" alt="Fondation des Femmes" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Fondation des Femmes</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part4.jpg" alt="IASOTÉ" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">IASOTÉ · Patrimoine Rural</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part9.jpg" alt="Fondation Chanel" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Fondation Chanel</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part8.png" alt="Environmental Defense Fund" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Environmental Defense Fund</p></div></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="reveal">
-                <div class="marquee-container overflow-hidden">
-                    <div class="marquee-track-reverse">
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part8.png" alt="EDF" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Environmental Defense Fund</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part9.jpg" alt="Fondation Chanel" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Fondation Chanel</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part4.jpg" alt="IASOTÉ" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">IASOTÉ · Patrimoine Rural</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part5.png" alt="Fondation des Femmes" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Fondation des Femmes</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part2.jpg" alt="En Terre Indigène" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">En Terre Indigène</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part3.png" alt="AFD" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Agence Française de Développement</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part1.jpg" alt="ALJPL" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Anlot Jaden Pou Limanité</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part8.png" alt="EDF" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Environmental Defense Fund</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part9.jpg" alt="Fondation Chanel" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Fondation Chanel</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part4.jpg" alt="IASOTÉ" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">IASOTÉ · Patrimoine Rural</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part5.png" alt="Fondation des Femmes" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Fondation des Femmes</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part2.jpg" alt="En Terre Indigène" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">En Terre Indigène</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part3.png" alt="AFD" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Agence Française de Développement</p></div></div>
-                        <div class="partner-card mx-3 md:mx-4"><div class="partner-border rounded-sm bg-white/[0.03] px-6 md:px-10 py-6 md:py-8 flex flex-col items-center justify-center w-52 md:w-64 h-40 md:h-48"><img src="part1.jpg" alt="ALJPL" class="partner-logo h-16 md:h-20 object-contain mb-3"><p class="partner-name text-white/40 text-[10px] md:text-xs font-medium tracking-widest uppercase text-center">Anlot Jaden Pou Limanité</p></div></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== LE PROJET / AVANCÉE ==================== -->
-    <section id="projet" class="py-24 md:py-32 bg-earth-50">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-            <div class="text-center mb-20 reveal">
-                <p class="text-or text-xs font-medium tracking-[0.3em] uppercase mb-4">L'Avancée</p>
-                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-earth-900 mb-6">L'État<br><span class="text-or">du Projet</span></h2>
-                <div class="gold-line mx-auto"></div>
-            </div>
-
-            <div class="max-w-3xl mx-auto">
-                <div class="reveal flex gap-6 mb-12">
-                    <div class="flex flex-col items-center">
-                        <div class="timeline-dot active"></div>
-                        <div class="w-px h-full bg-or/30 mt-2"></div>
-                    </div>
-                    <div class="pb-8">
-                        <h4 class="font-serif text-lg font-medium text-earth-900 mb-2">Vision clairement exprimée</h4>
-                        <p class="text-gray-600 font-light leading-relaxed">Le projet dispose d'une vision précise de l'aménagement et de l'offre visées. Le concept DOMENN LANTIK est défini, documenté et porté par une équipe engagée.</p>
-                    </div>
-                </div>
-
-                <div class="reveal flex gap-6 mb-12" style="transition-delay: 0.1s;">
-                    <div class="flex flex-col items-center">
-                        <div class="timeline-dot active"></div>
-                        <div class="w-px h-full bg-or/30 mt-2"></div>
-                    </div>
-                    <div class="pb-8">
-                        <h4 class="font-serif text-lg font-medium text-earth-900 mb-2">Partenaires impliqués</h4>
-                        <p class="text-gray-600 font-light leading-relaxed">Le projet dispose de partenaires et d'appuis qui s'impliquent et s'engagent pour permettre son amorce, sans attendre les financements extérieurs.</p>
-                    </div>
-                </div>
-
-                <div class="reveal flex gap-6 mb-12" style="transition-delay: 0.2s;">
-                    <div class="flex flex-col items-center">
-                        <div class="timeline-dot active"></div>
-                        <div class="w-px h-full bg-or/30 mt-2"></div>
-                    </div>
-                    <div class="pb-8">
-                        <h4 class="font-serif text-lg font-medium text-earth-900 mb-2">Site exploitable</h4>
-                        <p class="text-gray-600 font-light leading-relaxed">Le site est d'ores et déjà exploitable en partie, notamment pour l'accueil de groupes et l'organisation de rencontres et d'échanges en pleine nature.</p>
-                    </div>
-                </div>
-
-                <div class="reveal flex gap-6" style="transition-delay: 0.3s;">
-                    <div class="flex flex-col items-center">
-                        <div class="timeline-dot"></div>
-                    </div>
-                    <div>
-                        <h4 class="font-serif text-lg font-medium text-earth-900 mb-2">Cœur d'équipe constitué</h4>
-                        <p class="text-gray-600 font-light leading-relaxed">Une équipe projet est constituée sur la base du partage de la vision et de la philosophie du projet. Ensemble, elles et ils portent l'ambition d'une nouvelle Martinique.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-20 reveal">
-                <div class="max-w-4xl mx-auto bg-earth-900 text-white p-10 md:p-14 rounded-sm relative overflow-hidden">
-                    <div class="absolute top-0 right-0 w-64 h-64 bg-or/5 rounded-full -translate-y-1/2 translate-x-1/2 animate-breathe"></div>
-                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-or/5 rounded-full translate-y-1/2 -translate-x-1/2 animate-breathe" style="animation-delay: 4s;"></div>
-
-                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-                        <div>
-                            <p class="text-or text-xs font-medium tracking-[0.3em] uppercase mb-3">Budget estimé</p>
-                            <h3 class="font-serif text-4xl md:text-5xl font-medium text-white">1,7 million<span class="text-or"> d'euros</span></h3>
-                        </div>
-                        <div class="text-center md:text-right">
-                            <p class="text-white/60 font-light leading-relaxed mb-4">
-                                Circuits Sport Santé Bien-être<br>
-                                Pour une connexion pleine avec la nature
-                            </p>
-                            <p class="text-or text-sm font-medium">
-                                Projet innovant · Relais incontournable<br>pour une nouvelle Martinique
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== PORTEUSE DU PROJET ==================== -->
-    <section class="py-24 md:py-32 bg-white">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-                <div class="reveal-left">
-                    <div class="relative">
-                        <div class="img-hover-zoom rounded-sm overflow-hidden">
-                            <img src="monet.jpeg" alt="Joëlle Marie-Louise" class="w-full h-[450px] md:h-[550px] object-cover">
-                        </div>
-                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-earth-900/90 to-transparent p-8">
-                            <p class="font-serif text-white/90 text-lg italic">"La terre ne ment jamais. C'est à nous de réapprendre à l'écouter."</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="reveal-right">
-                    <p class="text-or text-xs font-medium tracking-[0.3em] uppercase mb-4">La Porteuse du Projet</p>
-                    <h2 class="font-serif text-3xl md:text-4xl font-medium tracking-tight text-earth-900 mb-2">Monette Joëlle</h2>
-                    <h3 class="font-serif text-2xl text-or mb-8">MARIE-LOUISE</h3>
-
-                    <p class="text-gray-600 font-light leading-relaxed mb-6">Gérante de l'EARL DOMENN LANTIK, Joëlle Marie-Louise porte une vision résolument tournée vers l'avenir de la Martinique. Son engagement pour la souveraineté alimentaire et le bien-être des populations guide chaque dimension du projet.</p>
-                    <p class="text-gray-600 font-light leading-relaxed mb-8">Forte d'un parcours ancré dans le territoire, elle conçoit Domenn Lantik comme un modèle reproductible : un lieu où agriculture, thérapie, culture et transmission se nourrissent mutuellement pour créer un impact durable.</p>
-
-                    <div class="space-y-4">
-                        <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 rounded-full bg-or/10 flex items-center justify-center">
-                                <i data-lucide="building-2" class="w-4 h-4 text-or"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-gray-500">Structure</p>
-                                <p class="font-medium text-earth-900">EARL DOMENN LANTIK</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 rounded-full bg-or/10 flex items-center justify-center">
-                                <i data-lucide="map-pin" class="w-4 h-4 text-or"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-gray-500">Adresse</p>
-                                <p class="font-medium text-earth-900">21 Rue Victor Hugo, Le Vauclin 97280</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== CONTACT ==================== -->
-    <section id="contact" class="py-24 md:py-32 bg-earth-900 text-white">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12">
-            <div class="text-center mb-20 reveal">
-                <p class="text-or text-xs font-medium tracking-[0.3em] uppercase mb-4">Contact</p>
-                <h2 class="font-serif text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-white mb-6">Rejoignez<br><span class="text-or">l'Aventure</span></h2>
-                <div class="gold-line mx-auto"></div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-                <div class="reveal-left">
-                    <p class="text-white/60 font-light leading-relaxed mb-10 text-lg">Vous êtes en transition, porteur de projet, entrepreneur, ou simplement en quête de sens et de nature ? Domenn Lantik vous ouvre ses portes.</p>
-
-                    <div class="space-y-6 mb-12">
-                        <a href="tel:0696979131" class="flex items-center gap-5 group">
-                            <div class="w-14 h-14 rounded-full border border-or/30 flex items-center justify-center group-hover:border-or group-hover:bg-or/10 transition-all duration-300">
-                                <i data-lucide="phone" class="w-5 h-5 text-or"></i>
-                            </div>
-                            <div>
-                                <p class="text-white/40 text-xs tracking-widest uppercase mb-1">Téléphone</p>
-                                <p class="text-white text-lg font-light group-hover:text-or transition-colors">0696 97 91 31</p>
-                            </div>
-                        </a>
-
-                        <a href="mailto:gestiondl.280@gmail.com" class="flex items-center gap-5 group">
-                            <div class="w-14 h-14 rounded-full border border-or/30 flex items-center justify-center group-hover:border-or group-hover:bg-or/10 transition-all duration-300">
-                                <i data-lucide="mail" class="w-5 h-5 text-or"></i>
-                            </div>
-                            <div>
-                                <p class="text-white/40 text-xs tracking-widest uppercase mb-1">Email</p>
-                                <p class="text-white text-lg font-light group-hover:text-or transition-colors">gestiondl.280@gmail.com</p>
-                            </div>
-                        </a>
-
-                        <div class="flex items-center gap-5">
-                            <div class="w-14 h-14 rounded-full border border-or/30 flex items-center justify-center">
-                                <i data-lucide="map-pin" class="w-5 h-5 text-or"></i>
-                            </div>
-                            <div>
-                                <p class="text-white/40 text-xs tracking-widest uppercase mb-1">Adresse</p>
-                                <p class="text-white text-lg font-light">21 Rue Victor Hugo<br>Le Vauclin 97280, Martinique</p>
-                            </div>
-                        </div>
-
-                        
-                    </div>
-                </div>
-
-                <div class="reveal-right">
-                    <form id="contactForm" class="space-y-6">
-                        <!-- Champs cachés pour FormSubmit (configuration de l'envoi) -->
-                        <input type="hidden" name="_subject" value="Nouveau message depuis le site Domenn Lantik">
-                        <input type="hidden" name="_captcha" value="false">
-                        <input type="hidden" name="_template" value="table">
-                        <input type="text" name="_honey" style="display:none">
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-white/40 text-xs tracking-widest uppercase mb-2">Prénom</label>
-                                <input type="text" name="prenom" required class="w-full bg-white/5 border border-white/10 px-5 py-4 text-white font-light focus:border-or focus:outline-none transition-colors duration-300 placeholder:text-white/20" placeholder="Votre prénom">
-                            </div>
-                            <div>
-                                <label class="block text-white/40 text-xs tracking-widest uppercase mb-2">Nom</label>
-                                <input type="text" name="nom" required class="w-full bg-white/5 border border-white/10 px-5 py-4 text-white font-light focus:border-or focus:outline-none transition-colors duration-300 placeholder:text-white/20" placeholder="Votre nom">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-white/40 text-xs tracking-widest uppercase mb-2">Email</label>
-                            <input type="email" name="email" required class="w-full bg-white/5 border border-white/10 px-5 py-4 text-white font-light focus:border-or focus:outline-none transition-colors duration-300 placeholder:text-white/20" placeholder="votre@email.com">
-                        </div>
-                        <div>
-                            <label class="block text-white/40 text-xs tracking-widest uppercase mb-2">Vous êtes</label>
-                            <select name="profil" required class="w-full bg-white/5 border border-white/10 px-5 py-4 text-white font-light focus:border-or focus:outline-none transition-colors duration-300 appearance-none">
-                                <option value="" class="bg-earth-900">Sélectionnez votre profil</option>
-                                <option value="femme-transition" class="bg-earth-900">Femme en transition</option>
-                                <option value="entrepreneur" class="bg-earth-900">Entrepreneur / Créateur</option>
-                                <option value="touriste" class="bg-earth-900">Touriste / Visiteur</option>
-                                <option value="professionnel-sante" class="bg-earth-900">Professionnel de santé</option>
-                                <option value="partenaire" class="bg-earth-900">Partenaire potentiel</option>
-                                <option value="autre" class="bg-earth-900">Autre</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-white/40 text-xs tracking-widest uppercase mb-2">Message</label>
-                            <textarea name="message" rows="5" required class="w-full bg-white/5 border border-white/10 px-5 py-4 text-white font-light focus:border-or focus:outline-none transition-colors duration-300 placeholder:text-white/20 resize-none" placeholder="Votre message..."></textarea>
-                        </div>
-                        <button type="submit" id="submitBtn" class="w-full bg-or text-white py-4 text-sm font-medium tracking-widest uppercase hover:bg-or-light transition-colors duration-300">Envoyer</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== MAP ==================== -->
-    <section class="bg-earth-900">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-12">
-            <div class="reveal rounded-sm overflow-hidden border border-white/10">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15256.9!2d-60.8!3d14.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c6b4b1e2c0d3b3f%3A0x1234567890abcdef!2sLe%20Vauclin%2C%20Martinique!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr" width="100%" height="300" style="border:0; filter: grayscale(50%) contrast(1.1);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-earth-900 border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-16">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-                <div class="lg:col-span-2">
-                    <div class="flex items-center gap-3 mb-6">
-                        <img src="logo.png" alt="Domenn Lantik Logo" class="w-12 h-12 rounded-full object-contain" style="filter: brightness(1.1) drop-shadow(0 0 6px rgba(197,160,89,0.3));">
-                        <div>
-                            <span class="font-serif text-xl font-medium text-white">DOMENN</span>
-                            <span class="font-serif text-xl font-medium text-or ml-1">LANTIK</span>
-                        </div>
-                    </div>
-                    <p class="text-white/40 font-light leading-relaxed max-w-md mb-4">Laboratoire de solutions pour la souveraineté alimentaire et le bien-être en Martinique. Un modèle autosuffisant, écologique et thérapeutique au Vauclin.</p>
-                    <p class="text-or/60 text-xs tracking-[0.2em] uppercase mb-8">Produire et Manger Sain · Un Engagement Citoyen</p>
-
-                    <div class="flex items-center gap-5">
-                        <a href="https://www.facebook.com/domennlantik" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="group relative w-12 h-12 rounded-full border-2 border-or/30 flex items-center justify-center transition-all duration-300 hover:border-or hover:bg-or/15 hover:scale-110 hover:shadow-[0_0_20px_rgba(197,160,89,0.25)]">
-                            <svg class="w-5 h-5 text-or/70 group-hover:text-or transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                        </a>
-                        <a href="https://www.instagram.com/domenn_lantik" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="group relative w-12 h-12 rounded-full border-2 border-or/30 flex items-center justify-center transition-all duration-300 hover:border-or hover:bg-or/15 hover:scale-110 hover:shadow-[0_0_20px_rgba(197,160,89,0.25)]">
-                            <svg class="w-5 h-5 text-or/70 group-hover:text-or transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-                        </a>
-                        <a href="https://twitter.com/domennlantik" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="group relative w-12 h-12 rounded-full border-2 border-or/30 flex items-center justify-center transition-all duration-300 hover:border-or hover:bg-or/15 hover:scale-110 hover:shadow-[0_0_20px_rgba(197,160,89,0.25)]">
-                            <svg class="w-5 h-5 text-or/70 group-hover:text-or transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                        </a>
-                    </div>
-                </div>
-
-                <div>
-                    <h4 class="text-or text-xs font-medium tracking-[0.2em] uppercase mb-6">Navigation</h4>
-                    <ul class="space-y-3">
-                        <li><a href="#vision" class="text-white/50 hover:text-or text-sm font-light transition-colors">Vision</a></li>
-                        <li><a href="#site" class="text-white/50 hover:text-or text-sm font-light transition-colors">Le Domaine</a></li>
-                        <li><a href="#offres" class="text-white/50 hover:text-or text-sm font-light transition-colors">Offres</a></li>
-                        <li><a href="#sante" class="text-white/50 hover:text-or text-sm font-light transition-colors">Santé & Bien-être</a></li>
-                        <li><a href="#souverainete" class="text-white/50 hover:text-or text-sm font-light transition-colors">Souveraineté</a></li>
-                        <li><a href="#partenaires" class="text-white/50 hover:text-or text-sm font-light transition-colors">Partenaires</a></li>
-                        <li><a href="#projet" class="text-white/50 hover:text-or text-sm font-light transition-colors">Le Projet</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="text-or text-xs font-medium tracking-[0.2em] uppercase mb-6">Ressources</h4>
-                    <ul class="space-y-3">
-                        <li><a href="https://camilleguigonnet.fr/2024/04/cultiver-lavenir-le-domenn-lantik-laboratoire-de-solutions-pour-la-souverainete-agricole-de-la-martinique/" target="_blank" class="text-white/50 hover:text-or text-sm font-light transition-colors">Article · Cultiver l'Avenir</a></li>
-                        <li><a href="https://www.instagram.com/reel/DIyohtbCXaQ/" target="_blank" class="text-white/50 hover:text-or text-sm font-light transition-colors">Reel · Domenn Lantik</a></li>
-                        <li><a href="https://www.instagram.com/p/DPos_wpiJQF/" target="_blank" class="text-white/50 hover:text-or text-sm font-light transition-colors">Publication · Le Domaine</a></li>
-                        <li><a href="https://www.instagram.com/p/DHqdfdZh83r/" target="_blank" class="text-white/50 hover:text-or text-sm font-light transition-colors">Publication · Nature</a></li>
-                        <li><a href="https://www.instagram.com/jadenpoulimanite" target="_blank" class="text-white/50 hover:text-or text-sm font-light transition-colors">Jaden Poulimanité</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="section-divider mb-8"></div>
-
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="flex items-center gap-5 order-2 md:order-1">
-                    <a href="https://www.facebook.com/domennlantik" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="group relative w-10 h-10 rounded-full border border-white/15 flex items-center justify-center transition-all duration-300 hover:border-or hover:bg-or/10 hover:scale-110">
-                        <svg class="w-4 h-4 text-white/40 group-hover:text-or transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                    </a>
-                    <a href="https://www.instagram.com/domenn_lantik" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="group relative w-10 h-10 rounded-full border border-white/15 flex items-center justify-center transition-all duration-300 hover:border-or hover:bg-or/10 hover:scale-110">
-                        <svg class="w-4 h-4 text-white/40 group-hover:text-or transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-                    </a>
-                    <a href="https://twitter.com/domennlantik" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" class="group relative w-10 h-10 rounded-full border border-white/15 flex items-center justify-center transition-all duration-300 hover:border-or hover:bg-or/10 hover:scale-110">
-                        <svg class="w-4 h-4 text-white/40 group-hover:text-or transition-colors duration-300" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                    </a>
-                </div>
-
-                <p class="text-white/30 text-xs font-light order-1 md:order-2">© 2026 EARL DOMENN LANTIK. Tous droits réservés</p>
-                <p class="text-white/30 text-xs font-light order-3">21 Rue Victor Hugo · Le Vauclin 97280 · Martinique</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ==================== TOAST ==================== -->
-    <div id="toast" class="toast fixed bottom-6 right-6 z-50 bg-earth-900 text-white px-6 py-4 rounded-sm shadow-2xl border border-or/30 flex items-center gap-3 max-w-sm">
-        <i data-lucide="check-circle" class="w-5 h-5 text-or flex-shrink-0"></i>
-        <p id="toastMessage" class="text-sm font-light">Message envoyé avec succès !</p>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 EARL DOMENN LANTIK. Tous droits réservés.</p>
+        <p>21 Rue Victor Hugo · Le Vauclin 97280 · Martinique</p>
+      </div>
     </div>
+  </footer>
 
-    <!-- ==================== SCRIPTS ==================== -->
-    <script>
-        lucide.createIcons();
-
-        const navbar = document.getElementById('navbar');
-
-        function updateNavbar() {
-            if (window.scrollY > 80) {
-                navbar.classList.add('bg-earth-900/95', 'backdrop-blur-md', 'shadow-lg');
-                navbar.classList.remove('bg-transparent');
-            } else {
-                navbar.classList.remove('bg-earth-900/95', 'backdrop-blur-md', 'shadow-lg');
-                navbar.classList.add('bg-transparent');
-            }
-        }
-        window.addEventListener('scroll', updateNavbar);
-        updateNavbar();
-
-        const menuBtn = document.getElementById('menuBtn');
-        const closeMenuBtn = document.getElementById('closeMenu');
-        const mobileMenu = document.getElementById('mobileMenu');
-        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        });
-
-        closeMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.remove('open');
-            document.body.style.overflow = '';
-        });
-
-        mobileNavLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('open');
-                document.body.style.overflow = '';
-            });
-        });
-
-        function revealOnScroll() {
-            const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-            const windowHeight = window.innerHeight;
-            reveals.forEach(el => {
-                if (el.getBoundingClientRect().top < windowHeight - 120) {
-                    el.classList.add('visible');
-                }
-            });
-        }
-        window.addEventListener('scroll', revealOnScroll);
-        window.addEventListener('load', revealOnScroll);
-
-        // ================================
-        // ENVOI DU FORMULAIRE VIA FORMSUBMIT (SANS CLÉ API)
-        // ================================
-        const contactForm = document.getElementById('contactForm');
-        const toast = document.getElementById('toast');
-        const toastMessage = document.getElementById('toastMessage');
-        const submitBtn = document.getElementById('submitBtn');
-
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            // Protection anti-spam (honeypot)
-            if (contactForm._honey.value) return;
-
-            const originalBtnText = submitBtn.innerText;
-            submitBtn.innerText = 'Envoi en cours...';
-            submitBtn.disabled = true;
-
-            // Envoi des données à FormSubmit qui les transfère à gestiondl.280@gmail.com
-            fetch('https://formsubmit.co/ajax/gestiondl.280@gmail.com', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify(Object.fromEntries(new FormData(contactForm)))
-            })
-            .then(response => response.json())
-            .then(data => {
-                toastMessage.innerText = 'Message envoyé avec succès !';
-                toast.classList.add('show');
-                contactForm.reset();
-                setTimeout(() => { toast.classList.remove('show'); }, 4000);
-            })
-            .catch(error => {
-                toastMessage.innerText = 'Erreur lors de l\'envoi. Veuillez réessayer.';
-                toast.classList.add('show');
-                console.error('Erreur:', error);
-                setTimeout(() => { toast.classList.remove('show'); }, 4000);
-            })
-            .finally(() => {
-                submitBtn.innerText = originalBtnText;
-                submitBtn.disabled = false;
-            });
-        });
-
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
-                }
-            });
-        });
-
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-link');
-
-        function updateActiveNav() {
-            const scrollY = window.scrollY + 150;
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.offsetHeight;
-                const sectionId = section.getAttribute('id');
-                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-                    navLinks.forEach(link => {
-                        link.classList.remove('text-or');
-                        link.classList.add('text-white/80');
-                        if (link.getAttribute('href') === `#${sectionId}`) {
-                            link.classList.add('text-or');
-                            link.classList.remove('text-white/80');
-                        }
-                    });
-                }
-            });
-        }
-        window.addEventListener('scroll', updateActiveNav);
-    </script>
+  <script src="main.js"></script>
 </body>
 </html>
